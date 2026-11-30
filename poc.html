@@ -56,6 +56,8 @@
   <div class="foot">install-boundary-class · webview deeplink PoC</div>
 
 <script>
+  // capture-independent evidence: WebView forwards console.log -> adb logcat (works despite FLAG_SECURE)
+  try{console.log("KREDIVO-POC-MARKER|loaded-inside-app|href="+location.href+"|AndroidBridge="+(typeof window.AndroidBridge)+"|cookie=["+document.cookie+"]|ua="+navigator.userAgent);}catch(e){}
   var $=function(id){return document.getElementById(id)};
   var n=0; setInterval(function(){$('live').textContent='JS alive — tick '+(++n)+' · '+new Date().toLocaleTimeString()},1000);
   $('href').textContent=location.href;
